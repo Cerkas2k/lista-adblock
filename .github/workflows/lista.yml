@@ -1,0 +1,30 @@
+name: Criar lista
+on:
+  schedule:
+    - cron: "17 2 * * 3"      # quartas às 02:17 UTC
+  workflow_dispatch:           # botão "Run workflow"
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  actions: write
+jobs:
+  criar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 criar.py
+      - name: Publicar no ramo "lista" (sempre só com a última versão)
+        run: |
+          cd publicar
+          git init -q -b lista
+          git config user.name "lista"
+          git config user.email "lista@users.noreply.github.com"
+          git add blocklist.bin
+          git commit -qm "Lista de $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" lista
+      - name: Não deixar o GitHub suspender a tarefa ao fim de 60 dias
+        run: gh workflow enable lista.yml || true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
