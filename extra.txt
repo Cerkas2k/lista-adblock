@@ -1,0 +1,5 @@
+# Domínios a bloquear além das listas (um por linha)
+ad.doubleclick.net
+adservice.google.com
+smetrics.samsung.com
+nmetrics.samsung.com
