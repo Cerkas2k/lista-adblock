@@ -1,7 +1,7 @@
 name: Criar lista
 on:
   schedule:
-    - cron: "17 2 * * 3"      # quartas às 02:17 UTC
+    - cron: "17 2 * * 0"      # quartas às 02:17 UTC
   workflow_dispatch:           # botão "Run workflow"
   push:
     branches: [main]
